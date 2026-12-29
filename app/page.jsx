@@ -60,7 +60,11 @@ export default function AutoMeasurePage() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: desiredFacing },
+        video: {
+          facingMode: desiredFacing,
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
         audio: false,
       });
       streamRef.current = stream;
@@ -111,7 +115,7 @@ export default function AutoMeasurePage() {
     } catch {
       await minScanTime;
       setError(
-        "Could not reach backend API. Make sure FastAPI is running on port 8000.",
+        "Could not reach backend API. Make sure the server is running and reachable.",
       );
     } finally {
       setLoading(false);
@@ -206,7 +210,8 @@ export default function AutoMeasurePage() {
           />
         </section>
       </div>
-      <footer className="shrink-0 w-full border-t border-zinc-800/80 pt-3 text-center">
+
+      <footer className="shrink-0 w-full max-w-6xl mx-auto border-t border-zinc-800/80 pt-3 mt-4 text-center">
         <p className="text-xs text-zinc-500">
           © 2026 Md Nawazish Alam. All rights reserved.
         </p>
