@@ -11,12 +11,16 @@ import {
   Loader2,
   Sun,
   Ruler,
+  CreditCard,
+  FileText,
 } from "lucide-react";
 
 export default function CameraPanel({
   sourceTab,
   mode,
   setMode,
+  refType,
+  setRefType,
   cameraActive,
   facingMode,
   loading,
@@ -51,7 +55,7 @@ export default function CameraPanel({
   };
 
   return (
-    <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 flex flex-col min-h-0 gap-4 shadow-xl">
+    <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 flex flex-col h-full min-h-0 gap-4 shadow-xl overflow-hidden">
       {/* Header */}
       <div className="shrink-0 flex items-center justify-between gap-3 pb-3 border-b border-zinc-800">
         <h2 className="text-base sm:text-lg font-semibold text-white">
@@ -117,12 +121,42 @@ export default function CameraPanel({
       </div>
 
       {/* Upload Area & Guidelines */}
-      <div className="flex-1 min-h-[250px] lg:min-h-0 flex flex-col gap-2.5">
-        <p className="shrink-0 text-xs font-medium text-zinc-300">
-          {sourceTab === "camera"
-            ? "Live Camera & Guidelines"
-            : "Upload Area & Guidelines"}
-        </p>
+      <div className="flex-1 min-h-0 flex flex-col gap-2">
+        <div className="shrink-0 flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-zinc-300">
+            {sourceTab === "camera"
+              ? "Live Camera & Guidelines"
+              : "Upload Area & Guidelines"}
+          </p>
+
+          {/* Compact Reference Toggle */}
+          <div className="flex items-center gap-1 bg-zinc-950/70 border border-zinc-800 rounded-lg p-0.5">
+            <button
+              type="button"
+              onClick={() => setRefType("card")}
+              className={`px-2 py-0.5 rounded-md text-[10px] font-medium flex items-center gap-1 transition cursor-pointer ${
+                refType === "card"
+                  ? "bg-orange-500/20 text-orange-300 border border-orange-500/50"
+                  : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+              }`}
+            >
+              <CreditCard className="w-3 h-3" />
+              ATM Card
+            </button>
+            <button
+              type="button"
+              onClick={() => setRefType("a4")}
+              className={`px-2 py-0.5 rounded-md text-[10px] font-medium flex items-center gap-1 transition cursor-pointer ${
+                refType === "a4"
+                  ? "bg-orange-500/20 text-orange-300 border border-orange-500/50"
+                  : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+              }`}
+            >
+              <FileText className="w-3 h-3" />
+              A4 Paper
+            </button>
+          </div>
+        </div>
 
         <div
           onDragOver={(e) => {
@@ -146,7 +180,7 @@ export default function CameraPanel({
           <span className="pointer-events-none absolute bottom-12 right-3 w-4 h-4 border-b-2 border-r-2 border-orange-500/70 rounded-br-sm" />
 
           {/* Inner Viewport */}
-          <div className="relative flex-1 min-h-0 rounded-lg border border-dashed border-zinc-700/80 bg-[#0c0c0c]/90 flex items-center justify-center overflow-hidden">
+          <div className="relative flex-1 min-h-0 py-4 px-4 rounded-lg border border-dashed border-zinc-700/80 bg-[#0c0c0c]/90 flex items-center justify-center overflow-hidden">
             {cameraActive && (
               <>
                 <video
@@ -215,7 +249,7 @@ export default function CameraPanel({
                 {mode === "person" && sourceTab === "upload" && (
                   <svg
                     viewBox="0 0 120 180"
-                    className="absolute inset-0 m-auto h-[88%] opacity-20 pointer-events-none"
+                    className="absolute inset-0 m-auto h-[78%] opacity-20 pointer-events-none"
                     fill="none"
                     stroke="#a1a1aa"
                     strokeWidth="1.5"
@@ -268,7 +302,9 @@ export default function CameraPanel({
             </span>
             <span className="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-1">
               <User className="w-3 h-3 text-orange-400" />
-              Standing Upright
+              {mode === "person"
+                ? "Standing Upright"
+                : `Keep ${refType === "card" ? "Card" : "A4"} Flat`}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-1">
               <Ruler className="w-3 h-3 text-orange-400" />

@@ -14,6 +14,7 @@ export default function AutoMeasurePage() {
 
   const [sourceTab, setSourceTab] = useState("upload");
   const [mode, setMode] = useState("person");
+  const [refType, setRefType] = useState("card");
   const [unit, setUnit] = useState("cm");
   const [cameraActive, setCameraActive] = useState(false);
   const [facingMode, setFacingMode] = useState("user");
@@ -107,7 +108,7 @@ export default function AutoMeasurePage() {
 
     try {
       const [data] = await Promise.all([
-        analyzeMeasurement(blob, mode),
+        analyzeMeasurement(blob, mode, refType),
         minScanTime,
       ]);
       if (data.error) setError(data.error);
@@ -165,8 +166,8 @@ export default function AutoMeasurePage() {
   };
 
   return (
-    <main className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#0c0c0c] text-zinc-100 px-4 py-4 lg:py-5 md:px-6 flex flex-col">
-      <div className="max-w-6xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-4">
+    <main className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#0c0c0c] text-zinc-100 px-4 py-3 md:px-6 flex flex-col">
+      <div className="max-w-6xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3">
         <Header
           sourceTab={sourceTab}
           onSelectUpload={() => {
@@ -184,6 +185,8 @@ export default function AutoMeasurePage() {
             sourceTab={sourceTab}
             mode={mode}
             setMode={setMode}
+            refType={refType}
+            setRefType={setRefType}
             loading={loading}
             cameraActive={cameraActive}
             facingMode={facingMode}
